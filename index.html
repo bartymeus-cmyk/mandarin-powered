@@ -99,15 +99,15 @@ for(let d=1;d<=31;d++){const k=`${yr}-12-${String(d).padStart(2,'0')}`,v=st.days
 function drw(){const t=gt(),d=gd();$('tv').textContent=t;$('lb').textContent=wM(t)+' съедено сегодня';$('dv').textContent=d+' '+wM(d);$('bk').textContent='🍊'.repeat(Math.min(t,30))+(t>30?'…':'');cal()}
 async function fetchStats(){
 try{
-const res=await fetch(`${SB_URL}/rest/v1/mandarin_stats?select=uid,count`,{headers:{'apikey':SB_KEY,'Authorization':`Bearer ${SB_KEY}`}});
-if(!res.ok)return;
+const res=await fetch(`${SB_URL}/rest/v1/mandarin_stats?select=uid,count`,{headers:{'apikey':SB_KEY}});
+if(!res.ok){$('us').textContent='ошибка '+res.status;$('ms').textContent='ошибка '+res.status;return}
 const rows=await res.json(),act=rows.filter(r=>r.count>0),u=act.length,m=act.reduce((s,r)=>s+r.count,0);
 $('us').textContent=u+' '+wP(u);$('ms').textContent=m+' '+wM(m);
 }catch(e){}
 }
 async function syncCloud(){
 try{
-await fetch(`${SB_URL}/rest/v1/mandarin_stats`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':`Bearer ${SB_KEY}`,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify({uid:st.uid,count:gd()})});
+await fetch(`${SB_URL}/rest/v1/mandarin_stats?on_conflict=uid`,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify({uid:st.uid,count:gd()})});
 await fetchStats();
 }catch(e){}
 }
