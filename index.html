@@ -36,54 +36,98 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:44px;pointe
 .cal{background:var(--card-inner);border:3px solid var(--border-dark);box-shadow:inset 0 0 0 2px #fff5df;padding:12px 8px;margin-bottom:12px}.cal-t{font-family:'Press Start 2P',monospace;font-size:12px;color:var(--text-dark);margin-bottom:10px;text-transform:uppercase}.cw,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cw{font-size:13px;color:var(--pine-dark);font-weight:700;margin-bottom:6px}
 .d{position:relative;height:42px;background:#f8edd6;border:2px solid var(--border-dark);box-shadow:inset -2px -2px 0 #d5bd95;display:flex;flex-direction:column;justify-content:center;align-items:center}.d.e{background:rgba(59,30,14,.08);border:2px dashed rgba(59,30,14,.25);box-shadow:none}.d.h{background:#fff3b0;box-shadow:inset -2px -2px 0 #e09f3e}.d.t{border:3px solid var(--red);box-shadow:0 0 0 1px var(--gold)}.star-badge{position:absolute;top:-6px;right:-5px;width:14px;height:14px;pointer-events:none}.dn{font-size:11px;font-weight:700;color:var(--text-muted);line-height:1;margin-bottom:2px}.dv{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--text-dark);line-height:1}.d.h .dv{color:var(--orange-lo)}
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.st{background:var(--card-inner);border:3px solid var(--border-dark);box-shadow:inset 0 0 0 2px #fff5df;padding:10px 8px;font-size:13px;font-weight:700;color:var(--pine-dark);line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:6px}.st.o{color:var(--text-dark)}.st-head{display:flex;align-items:center;justify-content:center;gap:5px}.st b{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--pine);line-height:1.4}.st.o b{color:var(--orange-lo)}
+.ft{padding-top:4px;margin-bottom:12px}.rst{background:#8a7968;color:#fff8e7;border:3px solid var(--border-dark);box-shadow:inset 0 3px 0 #a89888,inset 0 -3px 0 #66584b,0 3px 0 var(--border-dark);cursor:var(--cursor-hand);font-weight:700;font-size:14px;padding:8px 14px;text-shadow:1px 1px 0 var(--border-dark)}.rst:hover{background:#998775}.rst:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #66584b}
+.nt{background:#3b1e0e;color:#ffd166;border:3px solid var(--red);box-shadow:inset 0 0 0 2px #5c2d16;padding:10px;font-size:13px;line-height:1.4;text-align:left;display:flex;gap:8px;align-items:flex-start}.warn-ico{flex-shrink:0;font-family:'Press Start 2P',monospace;font-size:14px;background:var(--red);color:#fff;padding:4px 6px;border:2px solid var(--gold)}
+.peel{position:fixed;z-index:999;pointer-events:none;width:18px;height:14px;animation:peelFly .75s steps(12) forwards}@keyframes peelFly{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}40%{opacity:1;transform:translate(var(--dx),-42px) rotate(90deg) scale(1.15)}100%{opacity:0;transform:translate(calc(var(--dx) * 1.6),-78px) rotate(220deg) scale(.8)}}
+.px-ico{display:inline-block;vertical-align:middle;flex-shrink:0}
+@media(max-width:400px){.gr{grid-template-columns:1fr}.wt{font-size:16px}.wb{font-size:15px}.big{font-size:34px}.abtn{font-size:12px;padding:9px 2px}.d{height:38px}}
+</style>
+</head>
 <body>
 <div class="snow" id="sn"></div>
 <div class="box">
-  <!-- Шапка с гирляндой и пиксельной графикой -->
   <header class="banner">
-    <div class="garland" aria-hidden="true"><!-- элементы гирлянды --></div>
+    <div class="garland" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
     <h1 class="wa"><span class="wt">трекер</span><span class="wb">мандаринов</span></h1>
-    <div class="banner-art" aria-hidden="true"><!-- SVG-иконки --></div>
+    <div class="banner-art" aria-hidden="true">
+      <svg class="px-ico" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="2" fill="#2e6f40"/><rect x="4" y="3" width="4" height="2" fill="#38b000"/><rect x="3" y="5" width="6" height="2" fill="#2e6f40"/><rect x="2" y="7" width="8" height="2" fill="#38b000"/><rect x="5" y="9" width="2" height="2" fill="#5c2d16"/><rect x="4" y="4" width="1" height="1" fill="#d62828"/><rect x="7" y="7" width="1" height="1" fill="#ffd700"/></svg>
+      <svg class="px-ico" width="28" height="28" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="6" y="1" width="2" height="2" fill="#2e6f40"/><rect x="8" y="1" width="3" height="2" fill="#38b000"/><rect x="4" y="3" width="6" height="1" fill="#3b1e0e"/><rect x="3" y="4" width="8" height="1" fill="#ff8c00"/><rect x="2" y="5" width="10" height="5" fill="#ff8c00"/><rect x="3" y="10" width="8" height="1" fill="#e06500"/><rect x="4" y="11" width="6" height="1" fill="#3b1e0e"/><rect x="4" y="5" width="2" height="2" fill="#ffd166"/></svg>
+      <div class="logo-bar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+    </div>
   </header>
-  <!-- Основная карточка счетчика за сегодня -->
+
   <div class="card">
     <div class="big" id="tv">0</div>
     <div class="lbl" id="lb">мандаринов съедено сегодня</div>
     <div class="btns">
-      <button type="button" class="abtn" data-add="1">+1</button>
-      <button type="button" class="abtn" data-add="3">+3</button>
-      <button type="button" class="abtn" data-add="5">+5</button>
+      <button type="button" class="abtn" data-add="1"><svg class="px-ico" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="3" height="2" fill="#38b000"/><rect x="3" y="3" width="6" height="7" fill="#ff8c00"/><rect x="2" y="4" width="8" height="5" fill="#ff8c00"/><rect x="4" y="4" width="2" height="2" fill="#ffd166"/></svg>+1</button>
+      <button type="button" class="abtn" data-add="3"><svg class="px-ico" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="3" height="2" fill="#38b000"/><rect x="3" y="3" width="6" height="7" fill="#ff8c00"/><rect x="2" y="4" width="8" height="5" fill="#ff8c00"/><rect x="4" y="4" width="2" height="2" fill="#ffd166"/></svg>+3</button>
+      <button type="button" class="abtn" data-add="5"><svg class="px-ico" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="3" height="2" fill="#38b000"/><rect x="3" y="3" width="6" height="7" fill="#ff8c00"/><rect x="2" y="4" width="8" height="5" fill="#ff8c00"/><rect x="4" y="4" width="2" height="2" fill="#ffd166"/></svg>+5</button>
     </div>
     <div class="hint" id="ht">нажмите, сколько мандаринов съели</div>
   </div>
-  <!-- Визуализация мандаринов и прогресс за декабрь -->
+
   <div class="bsk" id="bk"></div>
+
   <div class="dec">
     <div class="dec-t">съедено всего за декабрь</div>
     <div class="dec-v" id="dv">0 мандаринов</div>
-    <div class="pbar-wrap"><div class="pbar-lbl"><span>до порога 141,5</span><span id="pp">0%</span></div><div class="pbar"><div class="pfill" id="pf"></div></div></div>
+    <div class="pbar-wrap">
+      <div class="pbar-lbl"><span>до порога 141,5</span><span id="pp">0%</span></div>
+      <div class="pbar"><div class="pfill" id="pf"></div></div>
+    </div>
   </div>
-  <!-- Календарь декабря и сетевая статистика -->
   <div class="cal">
     <div class="cal-t">календарик декабря</div>
     <div class="cw"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
     <div class="cg" id="cg"></div>
   </div>
+
   <div class="gr">
-    <div class="st"><div class="st-head"><span>Вместе с вами едят:</span></div><b id="us">загрузка...</b></div>
-    <div class="st o"><div class="st-head"><span>Вместе вы съели:</span></div><b id="ms">загрузка...</b></div>
+    <div class="st">
+      <div class="st-head"><svg class="px-ico" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="2" fill="#38b000"/><rect x="4" y="3" width="4" height="2" fill="#2e6f40"/><rect x="3" y="5" width="6" height="2" fill="#38b000"/><rect x="2" y="7" width="8" height="2" fill="#2e6f40"/><rect x="5" y="9" width="2" height="2" fill="#5c2d16"/></svg><span>Вместе с вами едят:</span></div>
+      <b id="us">загрузка...</b>
+    </div>
+    <div class="st o">
+      <div class="st-head"><svg class="px-ico" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="3" height="2" fill="#38b000"/><rect x="3" y="3" width="6" height="7" fill="#ff8c00"/><rect x="2" y="4" width="8" height="5" fill="#ff8c00"/><rect x="4" y="4" width="2" height="2" fill="#ffd166"/></svg><span>Вместе вы съели:</span></div>
+      <b id="ms">загрузка...</b>
+    </div>
   </div>
+
   <div class="ft"><button type="button" class="rst" id="rs">Сбросить счетчик за сегодня</button></div>
-  <div class="nt"><span class="warn-ico">!</span><p>Официальный порог — 141,5 мандарина. На 142-м концентрация аскорбиновой кислоты в крови достигает 100%.</p></div>
+
+  <div class="nt">
+    <span class="warn-ico">!</span>
+    <p>Официальный порог — 141,5 мандарина. На 142-м концентрация аскорбиновой кислоты в крови достигает 100%, после чего кровь превращается в свежевыжатый фреш и перестаёт переносить кислород.</p>
+  </div>
 </div>
 <script>
-// Настройки подключения и инициализация состояния
-const U='https://supabase.co', K='';
-const SK='mandarin_v12', now=new Date(), yr=now.getFullYear(), ds=`${yr}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const U='https://supabase.co';
+const K='';
+const SK='mandarin_v12',now=new Date(),yr=now.getFullYear(),ds=`${yr}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 let st=JSON.parse(localStorage.getItem(SK))||{days:{},uid:'u_'+Math.random().toString(36).slice(2,11)};
-if(!st.days)st.days={}; if(!st.uid)st.uid='u_'+Math.random().toString(36).slice(2,11);
-
-// Полный исходный код HTML и скрипта трекера доступен в исходных материалах.
+if(!st.days)st.days={};if(!st.uid)st.uid='u_'+Math.random().toString(36).slice(2,11);
+const $=id=>document.getElementById(id),ht=$('ht');
+const wM=n=>(n%100>=11&&n%100<=19)?'мандаринов':(n%10===1?'мандарин':(n%10>=2&&n%10<=4?'мандарина':'мандаринов'));
+const wP=n=>(n%100>=11&&n%100<=19)?'человек':(n%10>=2&&n%10<=4?'человека':'человек');
+const sv=()=>localStorage.setItem(SK,JSON.stringify(st)),gt=()=>st.days[ds]||0;
+const gd=()=>Object.entries(st.days).reduce((s,[k,v])=>k.startsWith(`${yr}-12-`)?s+v:s,0);
+const PX_MANDARIN=`<svg class="px-ico" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="3" height="2" fill="#38b000"/><rect x="3" y="3" width="6" height="7" fill="#ff8c00"/><rect x="2" y="4" width="8" height="5" fill="#ff8c00"/><rect x="4" y="4" width="2" height="2" fill="#ffd166"/></svg>`;
+const PX_STAR=`<svg class="star-badge" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="4" y="0" width="2" height="10" fill="#ffd700"/><rect x="0" y="4" width="10" height="2" fill="#ffd700"/><rect x="2" y="2" width="6" height="6" fill="#ffb703"/><rect x="4" y="4" width="2" height="2" fill="#fff8e7"/></svg>`;
+function cal(){const g=$('cg');g.innerHTML='';const f=(new Date(yr,11,1).getDay()+6)%7;for(let i=0;i<f;i++){const e=document.createElement('div');e.className='d e';g.appendChild(e)}for(let d=1;d<=31;d++){const k=`${yr}-12-${String(d).padStart(2,'0')}`,v=st.days[k]||0,c=document.createElement('div');c.className='d'+(v>0?' h':'')+(k===ds?' t':'');c.innerHTML=`${v>0?PX_STAR:''}<span class="dn">${d}</span><span class="dv">${v}</span>`;g.appendChild(c)}}
+function drw(){const t=gt(),d=gd();$('tv').textContent=t;$('lb').textContent=wM(t)+' съедено сегодня';$('dv').textContent=d+' '+wM(d);const pct=Math.min((d/141.5)*100,100),pf=$('pf');pf.style.width=pct.toFixed(1)+'%';pf.className='pfill'+(pct>=85?' crit':(pct>=50?' warn':''));$('pp').textContent=Math.round(pct)+'%';const cnt=Math.min(t,24);$('bk').innerHTML=PX_MANDARIN.repeat(cnt)+(t>24?`<span class="bsk-more">+${t-24}</span>`:'');cal()}
+function spawnPeels(btn,count){const rect=btn.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,n=Math.min(count+2,7);for(let i=0;i<n;i++){const p=document.createElement('div');p.className='peel';p.style.left=(cx+(Math.random()*24-12))+'px';p.style.top=cy+'px';p.style.setProperty('--dx',(Math.random()*70-35)+'px');p.innerHTML=`<svg width="18" height="14" viewBox="0 0 9 7" shape-rendering="crispEdges"><rect x="1" y="1" width="7" height="2" fill="#ff8c00"/><rect x="0" y="3" width="9" height="2" fill="#e06500"/><rect x="2" y="2" width="5" height="2" fill="#fff3b0"/></svg>`;document.body.appendChild(p);setTimeout(()=>p.remove(),760)}}
+async function fSt(){try{const r=await fetch(`${U}?select=uid,count&_t=${Date.now()}`,{headers:{apikey:K}});if(!r.ok){$('us').textContent='HTTP '+r.status;$('ms').textContent=(await r.text()).slice(0,25);return}const a=(await r.json()||[]).filter(x=>x.count>0);$('us').textContent=a.length+' '+wP(a.length);$('ms').textContent=a.reduce((s,x)=>s+x.count,0)+' '+wM(a.reduce((s,x)=>s+x.count,0))}catch(e){$('us').textContent='нет сети';$('ms').textContent='ошибка'}}
+async function sCl(){try{const r=await fetch(`${U}?on_conflict=uid`,{method:'POST',headers:{apikey:K,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({uid:st.uid,count:gd()})});if(!r.ok){$('us').textContent='POST '+r.status;$('ms').textContent=(await r.text()).slice(0,25);return}await fSt()}catch(e){$('us').textContent='нет сети';$('ms').textContent='ошибка'}}
+let tm,sm;function add(a,btn){const c=gt(),r=Math.min(a,142-c);st.days[ds]=c+r;sv();drw();clearTimeout(tm);if(btn)spawnPeels(btn,a);if(r>0){clearTimeout(sm);sm=setTimeout(sCl,250);ht.textContent='✓ Добавлено +'+r+' '+wM(r);ht.classList.add('ok');tm=setTimeout(()=>{ht.textContent='нажмите, сколько мандаринов съели';ht.classList.remove('ok')},1600)}else{ht.textContent='Достигнут предел 142 мандарина за день!';ht.classList.remove('ok')}}
+document.querySelectorAll('.abtn').forEach(b=>b.addEventListener('click',()=>add(+b.dataset.add,b)));
+$('rs').addEventListener('click',()=>{st.days[ds]=0;sv();drw();sCl()});
+const sb=$('sn');for(let i=0;i<36;i++){const f=document.createElement('div');f.className='sf';const sz=(i%3+1)*3;f.style.width=sz+'px';f.style.height=sz+'px';f.style.left=Math.random()*100+'vw';f.style.opacity=Math.random()*.55+.35;f.style.animationDuration=(Math.random()*14+14)+'s';f.style.animationDelay='-'+Math.random()*20+'s';sb.appendChild(f)}
+drw();sCl();setInterval(fSt,8000);
 </script>
 </body>
 </html>
