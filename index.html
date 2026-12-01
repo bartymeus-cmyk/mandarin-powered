@@ -80,10 +80,11 @@ body{background:linear-gradient(180deg,#e8f1f8,#fff8f0);color:#2d241e;display:fl
 <p class="nt">Официальный порог — 141,5 мандарина. На 142-м концентрация аскорбиновой кислоты в крови достигает 100%, после чего кровь превращается в свежевыжатый фреш и перестаёт переносить кислород.</p>
 </div>
 <script>
-const K='mandarin_v9',NS='mandarin-dec-2026-live',UK='users-cnt',MK='mandarins-cnt';
+const K='mandarin_v10',BLOB='https://jsonblob.com';
+const NS='mandarin_tracker_ru_2026';
 const now=new Date(),yr=now.getFullYear(),ds=`${yr}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-let st=JSON.parse(localStorage.getItem(K))||{days:{},r:false};if(!st.days)st.days={};
-let gU=0,gM=0;
+let st=JSON.parse(localStorage.getItem(K))||{days:{},uid:Math.random().toString(36).slice(2,10)};
+if(!st.days)st.days={};if(!st.uid)st.uid=Math.random().toString(36).slice(2,10);
 const ht=document.getElementById('ht'),$=id=>document.getElementById(id);
 const wM=n=>(n%100>=11&&n%100<=19)?'мандаринов':(n%10===1?'мандарин':(n%10>=2&&n%10<=4?'мандарина':'мандаринов'));
 const wP=n=>(n%100>=11&&n%100<=19)?'человек':(n%10>=2&&n%10<=4?'человека':'человек');
@@ -95,24 +96,47 @@ for(let i=0;i<f;i++){const e=document.createElement('div');e.className='d e';g.a
 for(let d=1;d<=31;d++){const k=`${yr}-12-${String(d).padStart(2,'0')}`,v=st.days[k]||0,c=document.createElement('div');c.className='d'+(v>0?' h':'')+(k===ds?' t':'');c.innerHTML=`<span class="dn">${d}</span><span class="dv">${v}</span>`;g.appendChild(c)}
 }
 function drw(){const t=gt(),d=gd();$('tv').textContent=t;$('lb').textContent=wM(t)+' съедено сегодня';$('dv').textContent=d+' '+wM(d);$('bk').textContent='🍊'.repeat(Math.min(t,30))+(t>30?'…':'');cal()}
-function drwG(){const u=Math.max(gU,st.r?1:0),m=Math.max(gM,gd());$('us').textContent=u+' '+wP(u);$('ms').textContent=m+' '+wM(m)}
-async function ldG(){try{const[a,b]=await Promise.all([fetch(`https://counterapi.dev{NS}/${UK}/`),fetch(`https://counterapi.dev{NS}/${MK}/`)]);if(a.ok)gU=(await a.json()).count||0;if(b.ok)gM=(await b.json()).count||0}catch(e){}drwG()}
-async function snd(dl){
-if(dl!==0){gM=Math.max(0,gM+dl);drwG();try{const op=dl>0?'up':'down';for(let i=0;i<Math.abs(dl);i++){const r=await fetch(`https://counterapi.dev{NS}/${MK}/${op}`);if(r.ok)gM=(await r.json()).count}drwG()}catch(e){}}
-if(gd()>0&&!st.r){st.r=true;sv();gU+=1;drwG();try{const r=await fetch(`https://counterapi.dev{NS}/${UK}/up`);if(r.ok){gU=(await r.json()).count;drwG()}}catch(e){}}
+function renderG(usersObj){
+const vals=Object.values(usersObj||{}).filter(v=>v>0);
+const uCount=vals.length,mSum=vals.reduce((a,b)=>a+b,0);
+$('us').textContent=uCount+' '+wP(uCount);
+$('ms').textContent=mSum+' '+wM(mSum);
 }
-let tm;
+async function syncCloud(){
+const myTotal=gd();
+try{
+const r=await fetch(`https://keyvalue.xyz{NS}`,{method:'POST'});
+}catch(e){}
+try{
+let res=await fetch(`https://kvdb.io{NS}`);
+let db=res.ok?await res.json():{};
+if(typeof db!=='object'||!db)db={};
+if(myTotal>0||db[st.uid]!==undefined){
+if(db[st.uid]!==myTotal){
+db[st.uid]=myTotal;
+await fetch(`https://kvdb.io{NS}`,{method:'POST',body:JSON.stringify(db)});
+}
+}
+renderG(db);
+}catch(e){
+const loc={};if(myTotal>0)loc[st.uid]=myTotal;renderG(loc);
+}
+}
+let tm,syncTimer;
 function add(a){
 const c=gt(),r=Math.min(a,142-c);st.days[ds]=c+r;sv();drw();
 clearTimeout(tm);
-if(r>0){snd(r);ht.textContent='✓ Добавлено +'+r+' '+wM(r);ht.classList.add('ok');tm=setTimeout(()=>{ht.textContent='Нажмите, сколько мандаринов съели';ht.classList.remove('ok')},1600)}
-else{ht.textContent='Достигнут предел 142 мандарина за день!';ht.classList.remove('ok')}
+if(r>0){
+clearTimeout(syncTimer);syncTimer=setTimeout(syncCloud,300);
+ht.textContent='✓ Добавлено +'+r+' '+wM(r);ht.classList.add('ok');
+tm=setTimeout(()=>{ht.textContent='Нажмите, сколько мандаринов съели';ht.classList.remove('ok')},1600);
+}else{ht.textContent='Достигнут предел 142 мандарина за день!';ht.classList.remove('ok')}
 }
 document.querySelectorAll('.abtn').forEach(b=>b.addEventListener('click',()=>add(+b.dataset.add)));
-$('rs').addEventListener('click',()=>{const l=gt();st.days[ds]=0;sv();drw();if(l>0)snd(-l)});
+$('rs').addEventListener('click',()=>{st.days[ds]=0;sv();drw();syncCloud()});
 const sb=$('sn'),sy=['❄','❅','❆','•'];
 for(let i=0;i<30;i++){const f=document.createElement('div');f.className='sf';f.textContent=sy[i%4];f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*14+10)+'px';f.style.opacity=Math.random()*.5+.35;f.style.animationDuration=(Math.random()*16+18)+'s';f.style.animationDelay='-'+Math.random()*25+'s';sb.appendChild(f)}
-drw();ldG();
+drw();syncCloud();setInterval(syncCloud,10000);
 </script>
 </body>
 </html>
