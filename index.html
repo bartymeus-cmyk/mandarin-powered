@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>трекер мандаринов 🍊</title>
+<script src="https://jsdelivr.net"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:linear-gradient(180deg,#e8f1f8,#fff8f0);color:#2d241e;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px;overflow-x:hidden}
@@ -82,6 +83,8 @@ body{background:linear-gradient(180deg,#e8f1f8,#fff8f0);color:#2d241e;display:fl
 <script>
 const SB_URL='https://supabase.co';
 const SB_KEY='sb_publishable_WXSGf_b7f14r3Jjb3XaWXw_VEI-w-rz';
+const db=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+
 const K='mandarin_v12',now=new Date(),yr=now.getFullYear();
 const ds=`${yr}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 let st=JSON.parse(localStorage.getItem(K))||{days:{},uid:'u_'+Math.random().toString(36).slice(2,11)};
@@ -91,36 +94,67 @@ const wM=n=>(n%100>=11&&n%100<=19)?'мандаринов':(n%10===1?'манда�
 const wP=n=>(n%100>=11&&n%100<=19)?'человек':(n%10>=2&&n%10<=4?'человека':'человек');
 const sv=()=>localStorage.setItem(K,JSON.stringify(st)),gt=()=>st.days[ds]||0;
 const gd=()=>Object.entries(st.days).reduce((s,[k,v])=>k.startsWith(`${yr}-12-`)?s+v:s,0);
+
 function cal(){
-const g=$('cg');g.innerHTML='';const f=(new Date(yr,11,1).getDay()+6)%7;
-for(let i=0;i<f;i++){const e=document.createElement('div');e.className='d e';g.appendChild(e)}
-for(let d=1;d<=31;d++){const k=`${yr}-12-${String(d).padStart(2,'0')}`,v=st.days[k]||0,c=document.createElement('div');c.className='d'+(v>0?' h':'')+(k===ds?' t':'');c.innerHTML=`<span class="dn">${d}</span><span class="dv">${v}</span>`;g.appendChild(c)}
+  const g=$('cg');g.innerHTML='';const f=(new Date(yr,11,1).getDay()+6)%7;
+  for(let i=0;i<f;i++){const e=document.createElement('div');e.className='d e';g.appendChild(e)}
+  for(let d=1;d<=31;d++){const k=`${yr}-12-${String(d).padStart(2,'0')}`,v=st.days[k]||0,c=document.createElement('div');c.className='d'+(v>0?' h':'')+(k===ds?' t':'');c.innerHTML=`<span class="dn">${d}</span><span class="dv">${v}</span>`;g.appendChild(c)}
 }
-function drw(){const t=gt(),d=gd();$('tv').textContent=t;$('lb').textContent=wM(t)+' съедено сегодня';$('dv').textContent=d+' '+wM(d);$('bk').textContent='🍊'.repeat(Math.min(t,30))+(t>30?'…':'');cal()}
+
+function drw(){
+  const t=gt(),d=gd();
+  $('tv').textContent=t;
+  $('lb').textContent=wM(t)+' съедено сегодня';
+  $('dv').textContent=d+' '+wM(d);
+  $('bk').textContent='🍊'.repeat(Math.min(t,30))+(t>30?'…':'');
+  cal();
+}
+
 async function fetchStats(){
-try{
-const res=await fetch(`${SB_URL}/rest/v1/mandarin_stats?select=uid,count`,{headers:{'apikey':SB_KEY}});
-if(!res.ok){$('us').textContent='ошибка '+res.status;$('ms').textContent='ошибка '+res.status;return}
-const rows=await res.json(),act=rows.filter(r=>r.count>0),u=act.length,m=act.reduce((s,r)=>s+r.count,0);
-$('us').textContent=u+' '+wP(u);$('ms').textContent=m+' '+wM(m);
-}catch(e){}
+  if(!db){$('us').textContent='ошибка SDK';$('ms').textContent='ошибка SDK';return}
+  const {data,error}=await db.from('mandarin_stats').select('uid,count');
+  if(error){
+    $('us').textContent='ошибка: '+error.message;
+    $('ms').textContent='ошибка: '+error.message;
+    return;
+  }
+  const act=(data||[]).filter(r=>r.count>0),u=act.length,m=act.reduce((s,r)=>s+r.count,0);
+  $('us').textContent=u+' '+wP(u);
+  $('ms').textContent=m+' '+wM(m);
 }
+
 async function syncCloud(){
-try{
-await fetch(`${SB_URL}/rest/v1/mandarin_stats?on_conflict=uid`,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify({uid:st.uid,count:gd()})});
-await fetchStats();
-}catch(e){}
+  if(!db)return;
+  const {error}=await db.from('mandarin_stats').upsert({uid:st.uid,count:gd()});
+  if(error){
+    $('us').textContent='ошибка: '+error.message;
+    $('ms').textContent='ошибка: '+error.message;
+    return;
+  }
+  await fetchStats();
 }
+
 let tm,stmr;
 function add(a){
-const c=gt(),r=Math.min(a,142-c);st.days[ds]=c+r;sv();drw();clearTimeout(tm);
-if(r>0){clearTimeout(stmr);stmr=setTimeout(syncCloud,250);ht.textContent='✓ Добавлено +'+r+' '+wM(r);ht.classList.add('ok');tm=setTimeout(()=>{ht.textContent='Нажмите, сколько мандаринов съели';ht.classList.remove('ok')},1600)}
-else{ht.textContent='Достигнут предел 142 мандарина за день!';ht.classList.remove('ok')}
+  const c=gt(),r=Math.min(a,142-c);st.days[ds]=c+r;sv();drw();clearTimeout(tm);
+  if(r>0){
+    clearTimeout(stmr);stmr=setTimeout(syncCloud,250);
+    ht.textContent='✓ Добавлено +'+r+' '+wM(r);ht.classList.add('ok');
+    tm=setTimeout(()=>{ht.textContent='Нажмите, сколько мандаринов съели';ht.classList.remove('ok')},1600);
+  }else{ht.textContent='Достигнут предел 142 мандарина за день!';ht.classList.remove('ok')}
 }
+
 document.querySelectorAll('.abtn').forEach(b=>b.addEventListener('click',()=>add(+b.dataset.add)));
 $('rs').addEventListener('click',()=>{st.days[ds]=0;sv();drw();syncCloud()});
+
 const sb=$('sn'),sy=['❄','❅','❆','•'];
-for(let i=0;i<30;i++){const f=document.createElement('div');f.className='sf';f.textContent=sy[i%4];f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*14+10)+'px';f.style.opacity=Math.random()*.5+.35;f.style.animationDuration=(Math.random()*16+18)+'s';f.style.animationDelay='-'+Math.random()*25+'s';sb.appendChild(f)}
+for(let i=0;i<30;i++){
+  const f=document.createElement('div');f.className='sf';f.textContent=sy[i%4];
+  f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*14+10)+'px';
+  f.style.opacity=Math.random()*.5+.35;f.style.animationDuration=(Math.random()*16+18)+'s';
+  f.style.animationDelay='-'+Math.random()*25+'s';sb.appendChild(f);
+}
+
 drw();syncCloud();setInterval(fetchStats,8000);
 </script>
 </body>
