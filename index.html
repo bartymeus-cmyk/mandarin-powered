@@ -73,16 +73,17 @@ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:44px;pointe
   <div class="card">
     <div class="big" id="tv">0</div>
     <div class="lbl" id="lb">мандаринов съедено сегодня</div>
-    <div class="btns">
+        <div class="btns">
       <button type="button" class="abtn" data-add="1">
         <svg class="px-ico" width="24" height="24" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="6" y="1" width="2" height="2" fill="#3b1e0e"/><rect x="8" y="1" width="3" height="2" fill="#38b000"/><rect x="4" y="3" width="6" height="1" fill="#3b1e0e"/><rect x="3" y="4" width="1" height="1" fill="#3b1e0e"/><rect x="10" y="4" width="1" height="1" fill="#3b1e0e"/><rect x="2" y="5" width="1" height="5" fill="#3b1e0e"/><rect x="11" y="5" width="1" height="5" fill="#3b1e0e"/><rect x="3" y="10" width="1" height="1" fill="#3b1e0e"/><rect x="10" y="10" width="1" height="1" fill="#3b1e0e"/><rect x="4" y="11" width="6" height="1" fill="#3b1e0e"/><rect x="4" y="4" width="6" height="1" fill="#ffb703"/><rect x="3" y="5" width="8" height="5" fill="#ff7b00"/><rect x="4" y="10" width="6" height="1" fill="#d95d00"/><rect x="4" y="5" width="2" height="2" fill="#fff3b0"/></svg>
         <span>+1</span>
       </button>
-      <button type="button" class="abtn" data-add="1">
+      <button type="button" class="abtn" data-add="5">
         <svg class="px-ico" width="24" height="24" viewBox="0 0 14 14" shape-rendering="crispEdges"><rect x="6" y="1" width="2" height="2" fill="#3b1e0e"/><rect x="8" y="1" width="3" height="2" fill="#38b000"/><rect x="4" y="3" width="6" height="1" fill="#3b1e0e"/><rect x="3" y="4" width="1" height="1" fill="#3b1e0e"/><rect x="10" y="4" width="1" height="1" fill="#3b1e0e"/><rect x="2" y="5" width="1" height="5" fill="#3b1e0e"/><rect x="11" y="5" width="1" height="5" fill="#3b1e0e"/><rect x="3" y="10" width="1" height="1" fill="#3b1e0e"/><rect x="10" y="10" width="1" height="1" fill="#3b1e0e"/><rect x="4" y="11" width="6" height="1" fill="#3b1e0e"/><rect x="4" y="4" width="6" height="1" fill="#ffb703"/><rect x="3" y="5" width="8" height="5" fill="#ff7b00"/><rect x="4" y="10" width="6" height="1" fill="#d95d00"/><rect x="4" y="5" width="2" height="2" fill="#fff3b0"/></svg>
-        <span>+1</span>
+        <span>+5</span>
       </button>
     </div>
+
     <div class="hint" id="ht">нажмите, сколько мандаринов съели</div>
   </div>
 
@@ -136,7 +137,7 @@ const PX_STAR=`<svg class="star-badge" viewBox="0 0 12 12" shape-rendering="cris
 function cal(){const g=$('cg');g.innerHTML='';const f=(new Date(yr,11,1).getDay()+6)%7;for(let i=0;i<f;i++){const e=document.createElement('div');e.className='d e';g.appendChild(e)}for(let d=1;d<=31;d++){const k=`${yr}-12-${String(d).padStart(2,'0')}`,v=st.days[k]||0,c=document.createElement('div');c.className='d'+(v>0?' h':'')+(k===ds?' t':'');c.innerHTML=`${v>0?PX_STAR:''}<span class="dn">${d}</span><span class="dv">${v}</span>`;g.appendChild(c)}}
 function drw(){const t=gt(),d=gd();$('tv').textContent=t;$('lb').textContent=wM(t)+' съедено сегодня';$('dv').textContent=d+' '+wM(d);const pct=Math.min((d/141.5)*100,100),pf=$('pf');pf.style.width=pct.toFixed(1)+'%';pf.className='pfill'+(pct>=85?' crit':(pct>=50?' warn':''));$('pp').textContent=Math.round(pct)+'%';const cnt=Math.min(t,24);$('bk').innerHTML=PX_MANDARIN.repeat(cnt)+(t>24?`<span class="bsk-more">+${t-24}</span>`:'');cal()}
 function spawnPeels(btn,count){const rect=btn.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,n=Math.min(count+2,7);for(let i=0;i<n;i++){const p=document.createElement('div');p.className='peel';p.style.left=(cx+(Math.random()*24-12))+'px';p.style.top=cy+'px';p.style.setProperty('--dx',(Math.random()*70-35)+'px');p.innerHTML=`<svg width="18" height="14" viewBox="0 0 9 7" shape-rendering="crispEdges"><rect x="1" y="1" width="7" height="2" fill="#ff8c00"/><rect x="0" y="3" width="9" height="2" fill="#e06500"/><rect x="2" y="2" width="5" height="2" fill="#fff3b0"/></svg>`;document.body.appendChild(p);setTimeout(()=>p.remove(),760)}}
-async function fSt(){try{const r=await fetch(`${U}?select=uid,count&_t=${Date.now()}`,{headers:{apikey:K}});if(!r.ok){$('us').textContent='HTTP '+r.status;$('ms').textContent=(await r.text()).slice(0,25);return}const a=(await r.json()||[]).filter(x=>x.count>0);$('us').textContent=a.length+' '+wP(a.length);$('ms').textContent=a.reduce((s,x)=>s+x.count,0)+' '+wM(a.reduce((s,x)=>s+x.count,0))}catch(e){$('us').textContent='нет сети';$('ms').textContent='ошибка'}}
+async function fSt(){try{const r=await fetch(`${U}?select=uid,count`,{headers:{apikey:K},cache:'no-store'});if(!r.ok){$('us').textContent='HTTP '+r.status;$('ms').textContent=(await r.text()).slice(0,25);return}const a=(await r.json()||[]).filter(x=>x.count>0);$('us').textContent=a.length+' '+wP(a.length);$('ms').textContent=a.reduce((s,x)=>s+x.count,0)+' '+wM(a.reduce((s,x)=>s+x.count,0))}catch(e){$('us').textContent='нет сети';$('ms').textContent='ошибка'}}
 async function sCl(){try{const r=await fetch(`${U}?on_conflict=uid`,{method:'POST',headers:{apikey:K,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({uid:st.uid,count:gd()})});if(!r.ok){$('us').textContent='POST '+r.status;$('ms').textContent=(await r.text()).slice(0,25);return}await fSt()}catch(e){$('us').textContent='нет сети';$('ms').textContent='ошибка'}}
 let tm,sm;function add(a,btn){const c=gt(),r=Math.min(a,142-c);st.days[ds]=c+r;sv();drw();clearTimeout(tm);if(btn)spawnPeels(btn,a);if(r>0){clearTimeout(sm);sm=setTimeout(sCl,250);ht.textContent='✓ Добавлено +'+r+' '+wM(r);ht.classList.add('ok');tm=setTimeout(()=>{ht.textContent='нажмите, сколько мандаринов съели';ht.classList.remove('ok')},1600)}else{ht.textContent='Достигнут предел 142 мандарина за день!';ht.classList.remove('ok')}}
 document.querySelectorAll('.abtn').forEach(b=>b.addEventListener('click',()=>add(+b.dataset.add,b)));
