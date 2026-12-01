@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>трекер мандаринов 🍊</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:linear-gradient(180deg,#e8f1f8,#fff8f0);color:#2d241e;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sf{position:absolute;top:-40px;color:#fff;text-shadow:0 0 8px rgba(120,165,210,.8);user-select:none;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-40px) translateX(0) rotate(0)}50%{transform:translateY(50vh) translateX(20px) rotate(180deg)}100%{transform:translateY(105vh) translateX(-10px) rotate(360deg)}}
+.box{position:relative;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);width:100%;max-width:440px;border-radius:24px;padding:24px 18px 18px;box-shadow:0 12px 32px rgba(45,36,30,.1);text-align:center}
+.wa{margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;transform:skewX(-10deg) rotate(-2deg)}
+.wt,.wb{font-family:Impact,"Arial Black",sans-serif;font-weight:900;line-height:1.05;background:linear-gradient(180deg,#ffea00,#ff8800 50%,#e63900);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(1px 1px 0 #1b2a7a) drop-shadow(2px 2px 0 #1b2a7a) drop-shadow(3px 3px 0 #0d1647) drop-shadow(4px 5px 4px rgba(0,0,0,.25))}
+.wt{font-size:32px;letter-spacing:1.5px}
+.wb{font-size:46px;letter-spacing:1px;margin-top:2px}
+.card{background:#fff3e4;border-radius:20px;padding:16px 14px;margin-bottom:12px}
+.big{font-size:56px;font-weight:800;color:#ff7b00;line-height:1;margin-bottom:4px}
+.lbl{font-size:14px;color:#7a6b60;margin-bottom:14px}
+.btns{display:flex;justify-content:center;gap:10px}
+.abtn{flex:1;max-width:96px;background:linear-gradient(180deg,#ff9429,#ff7300);color:#fff;border:0;border-radius:16px;padding:12px 0;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(255,115,0,.28);transition:transform .12s,box-shadow .12s}
+.abtn:hover{box-shadow:0 6px 16px rgba(255,115,0,.38);transform:translateY(-1px)}
+.abtn:active{transform:scale(.94)}
+.hint{font-size:12px;color:#a39286;margin-top:10px;min-height:16px}
+.hint.ok{color:#2e8b57;font-weight:600}
+.bsk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:22px;margin-bottom:12px;font-size:19px}
+.dec{background:linear-gradient(135deg,#f2f7fc,#fff5eb);border:1px solid #e6edf5;border-radius:18px;padding:12px;margin-bottom:10px}
+.dec-t{font-size:13px;color:#7a6b60;margin-bottom:2px}
+.dec-v{font-size:25px;font-weight:800}
+.cal{background:#faf7f4;border:1px solid #efe6dd;border-radius:18px;padding:12px 8px;margin-bottom:10px}
+.cal-t{font-size:12px;font-weight:700;color:#7a6b60;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.cw,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 4px}
+.cw{font-size:10px;color:#a39286;font-weight:700;margin-bottom:6px}
+.d{position:relative;width:40px;height:38px;margin:2px auto 0;border-radius:50% 50% 46% 46%;background:#f1e8df;border:1.5px solid #e2d5c8;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:.2s}
+.d::before{content:'';position:absolute;top:-5px;left:50%;width:9px;height:5px;background:#8db898;border-radius:8px 0 8px 0;transform:translateX(-15%) rotate(-12deg)}
+.d.e{background:0;border:0}
+.d.e::before{display:none}
+.d.h{background:radial-gradient(circle at 32% 28%,#ffbe55,#ff7b00 68%,#e05a00);border-color:#d95300;box-shadow:inset 0 -2px 4px rgba(160,50,0,.25)}
+.d.h::before{background:#2e8b57}
+.d.t{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #ff7b00}
+.dn{font-size:8px;font-weight:700;color:#9e8f85;line-height:1;margin-bottom:1px}
+.dv{font-size:12px;font-weight:800;color:#b8aaa0;line-height:1}
+.d.h .dn{color:rgba(255,255,255,.88)}
+.d.h .dv{color:#fff;text-shadow:0 1px 2px rgba(140,45,0,.5)}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.st{background:#f0f9f4;border:1px solid #d5eee0;border-radius:16px;padding:10px 8px;font-size:12px;color:#1f5e3b;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between}
+.st.o{background:#fff7ed;border-color:#ffe2c4;color:#7c3d09}
+.st b{font-size:15px;color:#2e8b57;margin-top:4px;display:block}
+.st.o b{color:#e06500}
+.ft{border-top:1px solid #f0e6dc;padding-top:8px;margin-bottom:10px}
+.rst{background:0;border:0;border-radius:10px;cursor:pointer;font-weight:600;color:#d9381e;font-size:13px;padding:6px 12px}
+.rst:hover{background:#fdeceb}
+.nt{font-size:11px;line-height:1.4;color:#9e8f85}
+@media(max-width:380px){.gr{grid-template-columns:1fr}.wt{font-size:26px}.wb{font-size:36px}.d{width:35px;height:33px}}
+</style>
+</head>
+<body>
+<div class="snow" id="sn"></div>
+<div class="box">
+<h1 class="wa"><span class="wt">трекер</span><span class="wb">мандаринов</span></h1>
+<div class="card">
+<div class="big" id="tv">0</div>
+<div class="lbl" id="lb">мандаринов съедено сегодня</div>
+<div class="btns">
+<button type="button" class="abtn" data-add="1">+1</button>
+<button type="button" class="abtn" data-add="3">+3</button>
+<button type="button" class="abtn" data-add="5">+5</button>
+</div>
+<div class="hint" id="ht">Нажмите, сколько мандаринов съели</div>
+</div>
+<div class="bsk" id="bk"></div>
+<div class="dec"><div class="dec-t">❄️ Всего съедено вами за декабрь</div><div class="dec-v" id="dv">0 мандаринов</div></div>
+<div class="cal"><div class="cal-t">📅 Календарь декабря</div><div class="cw"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cg" id="cg"></div></div>
+<div class="gr">
+<div class="st"><span>🎄 Вместе с вами в этом декабре едят мандарины:</span><b id="us">загрузка...</b></div>
+<div class="st o"><span>🍊 Вместе вы съели за декабрь:</span><b id="ms">загрузка...</b></div>
+</div>
+<div class="ft"><button type="button" class="rst" id="rs">Сбросить счетчик за сегодня</button></div>
+<p class="nt">Официальный порог — 141,5 мандарина. На 142-м концентрация аскорбиновой кислоты в крови достигает 100%, после чего кровь превращается в свежевыжатый фреш и перестаёт переносить кислород.</p>
+</div>
+<script>
+const K='mandarin_v9',NS='mandarin-dec-2026-live',UK='users-cnt',MK='mandarins-cnt';
+const now=new Date(),yr=now.getFullYear(),ds=`${yr}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+let st=JSON.parse(localStorage.getItem(K))||{days:{},r:false};if(!st.days)st.days={};
+let gU=0,gM=0;
+const ht=document.getElementById('ht'),$=id=>document.getElementById(id);
+const wM=n=>(n%100>=11&&n%100<=19)?'мандаринов':(n%10===1?'мандарин':(n%10>=2&&n%10<=4?'мандарина':'мандаринов'));
+const wP=n=>(n%100>=11&&n%100<=19)?'человек':(n%10>=2&&n%10<=4?'человека':'человек');
+const sv=()=>localStorage.setItem(K,JSON.stringify(st)),gt=()=>st.days[ds]||0;
+const gd=()=>Object.entries(st.days).reduce((s,[k,v])=>k.startsWith(`${yr}-12-`)?s+v:s,0);
+function cal(){
+const g=$('cg');g.innerHTML='';const f=(new Date(yr,11,1).getDay()+6)%7;
+for(let i=0;i<f;i++){const e=document.createElement('div');e.className='d e';g.appendChild(e)}
+for(let d=1;d<=31;d++){const k=`${yr}-12-${String(d).padStart(2,'0')}`,v=st.days[k]||0,c=document.createElement('div');c.className='d'+(v>0?' h':'')+(k===ds?' t':'');c.innerHTML=`<span class="dn">${d}</span><span class="dv">${v}</span>`;g.appendChild(c)}
+}
+function drw(){const t=gt(),d=gd();$('tv').textContent=t;$('lb').textContent=wM(t)+' съедено сегодня';$('dv').textContent=d+' '+wM(d);$('bk').textContent='🍊'.repeat(Math.min(t,30))+(t>30?'…':'');cal()}
+function drwG(){const u=Math.max(gU,st.r?1:0),m=Math.max(gM,gd());$('us').textContent=u+' '+wP(u);$('ms').textContent=m+' '+wM(m)}
+async function ldG(){try{const[a,b]=await Promise.all([fetch(`https://counterapi.dev{NS}/${UK}/`),fetch(`https://counterapi.dev{NS}/${MK}/`)]);if(a.ok)gU=(await a.json()).count||0;if(b.ok)gM=(await b.json()).count||0}catch(e){}drwG()}
+async function snd(dl){
+if(dl!==0){gM=Math.max(0,gM+dl);drwG();try{const op=dl>0?'up':'down';for(let i=0;i<Math.abs(dl);i++){const r=await fetch(`https://counterapi.dev{NS}/${MK}/${op}`);if(r.ok)gM=(await r.json()).count}drwG()}catch(e){}}
+if(gd()>0&&!st.r){st.r=true;sv();gU+=1;drwG();try{const r=await fetch(`https://counterapi.dev{NS}/${UK}/up`);if(r.ok){gU=(await r.json()).count;drwG()}}catch(e){}}
+}
+let tm;
+function add(a){
+const c=gt(),r=Math.min(a,142-c);st.days[ds]=c+r;sv();drw();
+clearTimeout(tm);
+if(r>0){snd(r);ht.textContent='✓ Добавлено +'+r+' '+wM(r);ht.classList.add('ok');tm=setTimeout(()=>{ht.textContent='Нажмите, сколько мандаринов съели';ht.classList.remove('ok')},1600)}
+else{ht.textContent='Достигнут предел 142 мандарина за день!';ht.classList.remove('ok')}
+}
+document.querySelectorAll('.abtn').forEach(b=>b.addEventListener('click',()=>add(+b.dataset.add)));
+$('rs').addEventListener('click',()=>{const l=gt();st.days[ds]=0;sv();drw();if(l>0)snd(-l)});
+const sb=$('sn'),sy=['❄','❅','❆','•'];
+for(let i=0;i<30;i++){const f=document.createElement('div');f.className='sf';f.textContent=sy[i%4];f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*14+10)+'px';f.style.opacity=Math.random()*.5+.35;f.style.animationDuration=(Math.random()*16+18)+'s';f.style.animationDelay='-'+Math.random()*25+'s';sb.appendChild(f)}
+drw();ldG();
+</script>
+</body>
+</html>
